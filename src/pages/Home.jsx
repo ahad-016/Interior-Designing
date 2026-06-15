@@ -32,9 +32,11 @@ export default function Home() {
       <section className="container-max mx-auto px-6">
         <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="rounded-[24px] border border-[#E3D9CC]/60 bg-white p-6 text-center shadow-soft hover:border-[#B88A44]/50 transition-colors duration-300">
-              <div className="text-3xl md:text-4xl font-serif font-semibold text-primary">{s.value}</div>
-              <div className="mt-2 text-[10px] md:text-xs uppercase tracking-widest text-[#6F6A64] font-medium">{s.label}</div>
+            <div key={s.label} className="rounded-[24px] border border-[#E3D9CC]/60 bg-white p-6 text-center shadow-soft hover:border-[#B88A44]/50 transition-colors duration-300 flex flex-col justify-center min-h-[140px] md:min-h-0">
+              <div className={`font-serif font-semibold text-primary leading-snug ${s.value.length > 10 ? 'text-sm md:text-xl' : 'text-3xl md:text-4xl'}`}>
+                {s.value}
+              </div>
+              <div className="mt-2 text-[10px] md:text-xs uppercase tracking-widest text-[#6F6A64] font-semibold">{s.label}</div>
             </div>
           ))}
         </div>
